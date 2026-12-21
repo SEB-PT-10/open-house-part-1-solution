@@ -37,7 +37,7 @@ const edit = async (req, res) => {
 
 const update = async (req, res) => {
     console.log(req.body)
-    const updatedListing = await Listing.findByIdAndUpdate(req.params.listingId, req.body, { new: true })
+    const updatedListing = await Listing.findByIdAndUpdate(req.params.listingId, req.body, { runValidators: true })
     console.log(updatedListing)
     res.redirect(`/listings/${req.params.listingId}`)
 }
