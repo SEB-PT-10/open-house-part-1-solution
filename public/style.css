@@ -3,13 +3,13 @@
 /* Color palette */
 
 html {
-    --primary: #005f73;
-    --secondary: #001219;
-    --accent: #ee9b00;
-    --background: #f7f8f5;
-    --surface: #ffffff;
-    --text: #001219;
-    --border: #d4ded9;
+    --primary: #ffc8dd;
+    --secondary: #ffafcc;
+    --accent: #cdb4db;
+    --background: #ffeff5;
+    --surface: #fff9fb;
+    --text: #000d17;
+    --border: #a2d2ff;
     --danger: #9b2226;
 }
 
@@ -147,5 +147,11 @@ nav button {
     width: 100%;
     height: 180px;
     object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.property-image {
+    width: 100%;
+    max-width: 650px;
     border-radius: 0.5rem;
 }

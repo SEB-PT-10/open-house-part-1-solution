@@ -23,8 +23,30 @@ const create = async (req, res) => {
     res.redirect('/listings')
 }
 
+const show = async (req, res) => {
+    console.log(req.params.listingId)
+    const foundListing = await Listing.findById(req.params.listingId)
+    console.log(foundListing)
+    res.render('listings/show.ejs', { listing: foundListing })
+}
+
+const edit = async (req, res) => {
+    const foundListing = await Listing.findById(req.params.listingId)
+    res.render('listings/edit.ejs', {listing: foundListing})
+}
+
+const update = async (req, res) => {
+    console.log(req.body)
+    const updatedListing = await Listing.findByIdAndUpdate(req.params.listingId, req.body, { new: true })
+    console.log(updatedListing)
+    res.redirect(`/listings/${req.params.listingId}`)
+}
+
 module.exports = {
     index,
     showNewForm,
-    create
+    create,
+    show,
+    edit,
+    update,
 }
