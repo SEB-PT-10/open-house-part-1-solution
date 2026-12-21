@@ -42,6 +42,12 @@ const update = async (req, res) => {
     res.redirect(`/listings/${req.params.listingId}`)
 }
 
+const deleteListing = async (req, res) => {
+    await Listing.findByIdAndDelete(req.params.listingId)
+    res.redirect('/listings')
+}
+
+
 module.exports = {
     index,
     showNewForm,
@@ -49,4 +55,5 @@ module.exports = {
     show,
     edit,
     update,
+    deleteListing,
 }
