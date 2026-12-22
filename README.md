@@ -50,7 +50,7 @@ Go to [GitHub](https://github.com/new) and create a new repository.
 - Do not add a README, `.gitignore`, or license.
 - Click **Create repository**.
 
-#### Quick setup — if you’ve done this kind of thing before
+### Scroll down to "Quick setup — if you’ve done this kind of thing before"
 
 Navigate to **…or push an existing repository from the command line** and copy the 3 lines of code.  Paste this code into your terminal and run it.
 
