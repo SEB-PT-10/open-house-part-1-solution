@@ -3,7 +3,6 @@ const Listing = require('../models/listing')
 // controller functions go here
 const index = async (req, res) => {
     const foundListings = await Listing.find()
-    console.log(foundListings)
     res.render('listings/index.ejs', { listings: foundListings })
 }
 
@@ -15,35 +14,42 @@ const create = async (req, res) => {
     if(req.body.image === ''){
         delete req.body.image
     }
-    
-    console.log(req.body)
-
     const createdListing = await Listing.create(req.body)
-    console.log(createdListing)
     res.redirect('/listings')
 }
 
 const show = async (req, res) => {
-    console.log(req.params.listingId)
     const foundListing = await Listing.findById(req.params.listingId)
-    console.log(foundListing)
+    if (!foundListing) {
+        return res.render('error.ejs', { message: 'Listing not found.' })
+    }
     res.render('listings/show.ejs', { listing: foundListing })
 }
 
 const edit = async (req, res) => {
     const foundListing = await Listing.findById(req.params.listingId)
+    if (!foundListing) {
+        return res.render('error.ejs', { message: 'Listing not found.' })
+    }
     res.render('listings/edit.ejs', {listing: foundListing})
 }
 
 const update = async (req, res) => {
-    console.log(req.body)
+    if(req.body.image === ''){
+        delete req.body.image
+    }
     const updatedListing = await Listing.findByIdAndUpdate(req.params.listingId, req.body, { runValidators: true })
-    console.log(updatedListing)
+    if (!foundListing) {
+        return res.render('error.ejs', { message: 'Listing not found.' })
+    }
     res.redirect(`/listings/${req.params.listingId}`)
 }
 
 const deleteListing = async (req, res) => {
-    await Listing.findByIdAndDelete(req.params.listingId)
+    const foundListing = await Listing.findByIdAndDelete(req.params.listingId)
+    if (!foundListing) {
+        return res.render('error.ejs', { message: 'Listing not found.' })
+    }
     res.redirect('/listings')
 }
 
