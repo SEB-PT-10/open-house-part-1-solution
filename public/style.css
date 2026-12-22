@@ -3,13 +3,13 @@
 /* Color palette */
 
 html {
-    --primary: #ffc8dd;
-    --secondary: #ffafcc;
-    --accent: #cdb4db;
-    --background: #ffeff5;
-    --surface: #fff9fb;
-    --text: #000d17;
-    --border: #a2d2ff;
+    --primary: #005f73;
+    --secondary: #001219;
+    --accent: #ee9b00;
+    --background: #f7f8f5;
+    --surface: #ffffff;
+    --text: #001219;
+    --border: #d4ded9;
     --danger: #9b2226;
 }
 
