@@ -38,7 +38,7 @@ const update = async (req, res) => {
     if(req.body.image === ''){
         delete req.body.image
     }
-    const updatedListing = await Listing.findByIdAndUpdate(req.params.listingId, req.body, { runValidators: true })
+    const foundListing = await Listing.findByIdAndUpdate(req.params.listingId, req.body, { runValidators: true })
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
