@@ -1,5 +1,7 @@
 # Open House Part 1 Solution
 
+_Part 1 of Open House covers cloning the auth template, creates a `Listing` model and enables full CRUD on that model **without** any relationship to the `User` model._
+
 After cloning the repo, open a terminal in the project folder.
 
 ## 1. Install dependencies
