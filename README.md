@@ -1,4 +1,4 @@
-# MEN Auth Template
+# Open House Part 1 Solution
 
 After cloning the repo, open a terminal in the project folder.
 
